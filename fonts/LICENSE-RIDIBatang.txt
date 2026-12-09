@@ -1,0 +1,9 @@
+RIDIBatang (리디바탕)
+Copyright (c) RIDI Corporation (리디주식회사). All rights reserved by the copyright holder.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+License text and FAQ: https://openfontlicense.org
+
+ridibatang-subset.woff2 in this folder is a subset of RIDIBatang Regular that
+contains only the glyphs used by the page, created to reduce file size.
+The font is used for decorative headings and descriptive text only.

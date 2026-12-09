@@ -7,66 +7,84 @@
 <link rel="apple-touch-icon" href="icon-v3-180.png">
 <link rel="icon" type="image/png" href="icon-v3-180.png">
 <meta name="apple-mobile-web-app-title" content="Unfollow-helper">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#4cd964">
 <meta name="claude:search" content="인스타그램 공식 데이터 내보내기 ZIP 또는 JSON 파일을 올리면 맞팔이 아닌 계정을 골라주는 언팔 정리 도구. 파일은 기기 안에서만 처리되고, 계정별 열기와 복사 버튼, 완료 체크, 진행률, 하루 권장량 안내가 있다. 모바일 최적화, 체크리스트 형태.">
 <style>
+@font-face{font-family:'RIDIBatang';src:url('fonts/ridibatang-subset.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+:root{--g1:#4cd964;--g2:#1e9e55;--gd:#14703c;--ink:#1c2a22;--muted:#6b7a72;--bg:#eef8f1;--line:#dcece2;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f2f2f7;color:#111;-webkit-text-size-adjust:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;}
+.serif,h1,.sub,.drop,.warn,.hint,.steps,summary,.privacy,.donate p,.sum b{font-family:'RIDIBatang','Nanum Myeongjo','Noto Serif KR',serif;}
 .wrap{max-width:560px;margin:0 auto;}
-.top{background:#fff;padding:18px 16px 14px;border-bottom:1px solid #e5e5ea;}
-h1{font-size:18px;font-weight:700;margin-bottom:4px;}
-.sub{font-size:13px;color:#8e8e93;line-height:1.5;}
 
-.card{background:#fff;margin:12px;border-radius:14px;padding:16px;}
-.drop{border:2px dashed #c7c7cc;border-radius:12px;padding:26px 14px;text-align:center;color:#555;font-size:14px;line-height:1.6;cursor:pointer;}
-.drop.over{border-color:#007aff;background:#f0f7ff;}
-.drop b{display:block;font-size:15px;color:#111;margin-bottom:4px;}
-.privacy{font-size:12px;color:#8e8e93;margin-top:10px;line-height:1.5;text-align:center;}
+.top{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--g1),var(--g2));padding:24px 18px 26px;border-radius:0 0 26px 26px;color:#fff;box-shadow:0 6px 18px rgba(30,158,85,.25);}
+.logo{width:56px;height:56px;border-radius:14px;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.18);}
+h1{font-size:21px;font-weight:400;line-height:1.3;margin-bottom:4px;}
+.sub{font-size:13px;opacity:.92;line-height:1.55;}
+
+.card{background:#fff;margin:14px 12px;border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(30,158,85,.08);}
+.drop{border:2px dashed #8fd6a9;background:#f4fcf7;border-radius:14px;padding:28px 14px;text-align:center;color:#4a5d52;font-size:14px;line-height:1.7;cursor:pointer;transition:background .15s,border-color .15s;}
+.drop.over{border-color:var(--g2);background:#e6f8ec;}
+.drop b{display:block;font-size:18px;font-weight:400;color:var(--gd);margin-bottom:4px;}
+.privacy{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6;text-align:center;}
 .msg{margin-top:12px;font-size:13px;line-height:1.5;padding:10px 12px;border-radius:10px;display:none;}
 .msg.err{display:block;background:#fff1f0;color:#c62828;}
 .msg.ok{display:block;background:#effaf1;color:#1b7a34;}
 
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
-.sum div{background:#f2f2f7;border-radius:10px;padding:10px 6px;text-align:center;font-size:11px;color:#8e8e93;}
-.sum b{display:block;font-size:18px;color:#111;margin-bottom:2px;}
-.sum .hl b{color:#ff3b30;}
+.sum div{border-radius:12px;padding:12px 6px 10px;text-align:center;font-size:11.5px;color:var(--muted);}
+.sum b{display:block;font-size:24px;font-weight:400;margin-bottom:2px;}
+.c1{background:#e7f1ff;}.c1 b{color:#1b5fc1;}
+.c2{background:#f0e9ff;}.c2 b{color:#6a3fc4;}
+.c3{background:#e2f7e9;}.c3 b{color:#14703c;}
+.c4{background:#fff3d3;}.c4 b{color:#a86a00;}
+.c5{background:#ffe6e4;}.c5 b{color:#d92d20;}
+.c6{background:#dcf5f1;}.c6 b{color:#0b7a6e;}
 
-.warn{background:#fff8e6;border:1px solid #ffe2a8;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#7a5a00;line-height:1.55;margin-bottom:12px;}
+.warn{background:#fff8e6;border:1px solid #ffe2a8;border-radius:12px;padding:11px 13px;font-size:13px;color:#7a5a00;line-height:1.65;margin-bottom:14px;}
 
-.prog{height:5px;background:#e5e5ea;border-radius:3px;margin:8px 0 10px;}
-.prog i{display:block;height:100%;background:#34c759;border-radius:3px;width:0;transition:width .3s;}
-.statline{font-size:13px;color:#8e8e93;}
-.statline b{color:#111;}
+.prog{height:8px;background:#e0efe5;border-radius:4px;margin:8px 0 4px;overflow:hidden;}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:4px;width:0;transition:width .3s;}
+.statline{font-size:13px;color:var(--muted);}
+.statline b{color:var(--ink);}
 
-#search{width:100%;padding:10px 12px;border:1px solid #e5e5ea;border-radius:10px;font-size:16px;outline:none;background:#f2f2f7;margin-top:10px;}
-#search:focus{border-color:#007aff;background:#fff;}
+.sbox{position:relative;margin-top:12px;}
+#search{width:100%;padding:11px 42px 11px 14px;border:1.5px solid #cfe6d7;border-radius:12px;font-size:16px;outline:none;background:#f4fcf7;-webkit-appearance:none;appearance:none;color:var(--ink);}
+#search::-webkit-search-cancel-button,#search::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+#search:focus{border-color:var(--g2);background:#fff;}
+.sclear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:none;background:#b9cbc0;color:#fff;font-size:17px;line-height:26px;text-align:center;cursor:pointer;display:none;padding:0;}
+.sbox.has .sclear{display:block;}
+.sclear:active{background:#8fa79a;}
 
-.tabs{display:flex;background:#fff;border-bottom:1px solid #e5e5ea;position:sticky;top:0;z-index:5;}
-.tab{flex:1;padding:12px;text-align:center;font-size:13px;color:#8e8e93;cursor:pointer;border-bottom:2px solid transparent;}
-.tab.active{color:#007aff;border-bottom-color:#007aff;font-weight:600;}
-.tab em{font-style:normal;background:#e5e5ea;color:#555;border-radius:9px;padding:1px 7px;font-size:11px;margin-left:4px;}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.tab{flex:1;padding:13px;text-align:center;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;}
+.tab.active{color:var(--g2);border-bottom-color:var(--g2);font-weight:700;}
+.tab em{font-style:normal;background:#e6efe9;color:#456;border-radius:9px;padding:1px 7px;font-size:11px;margin-left:5px;}
+.tab.active em{background:#d3f2de;color:var(--gd);}
 
 .list{background:#fff;}
-.item{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 14px;border-bottom:1px solid #f2f2f7;}
+.item{display:flex;align-items:center;gap:8px;padding:11px 12px 11px 14px;border-bottom:1px solid #eef4f0;}
 .item.done{opacity:.45;}
 .item.done .uname{text-decoration:line-through;}
-.chk{width:28px;height:28px;border-radius:50%;border:2px solid #c7c7cc;background:none;flex-shrink:0;font-size:15px;color:#fff;cursor:pointer;}
-.item.done .chk{background:#34c759;border-color:#34c759;}
-.uname{flex:1;min-width:0;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.btn{padding:7px 12px;border-radius:18px;font-size:13px;font-weight:500;border:none;cursor:pointer;flex-shrink:0;text-decoration:none;display:inline-block;line-height:1.2;}
-.open{background:#007aff;color:#fff;}
-.copy{background:#e5e5ea;color:#111;}
-.copy.ok{background:#34c759;color:#fff;}
-.empty{text-align:center;padding:44px 20px;color:#8e8e93;font-size:14px;}
+.chk{width:28px;height:28px;border-radius:50%;border:2px solid #b9ccc0;background:none;flex-shrink:0;font-size:15px;color:#fff;cursor:pointer;}
+.item.done .chk{background:var(--g2);border-color:var(--g2);}
+.uname{flex:1;min-width:0;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btn{padding:8px 13px;border-radius:18px;font-size:13px;font-weight:600;border:none;cursor:pointer;flex-shrink:0;text-decoration:none;display:inline-block;line-height:1.2;}
+.open{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;}
+.copy{background:#e6efe9;color:#234034;}
+.copy.ok{background:var(--g2);color:#fff;}
+#demo{background:#e2f7e9;color:var(--gd);}
+.empty{text-align:center;padding:44px 20px;color:var(--muted);font-size:14px;}
 .foot{padding:16px;display:flex;gap:8px;}
-.foot button{flex:1;padding:12px;border-radius:10px;border:1px solid #e5e5ea;background:#fff;font-size:13px;color:#555;cursor:pointer;}
-.foot .danger{color:#ff3b30;}
-.donate{text-align:center;padding:4px 16px 36px;}
-.donate a{display:inline-block;padding:11px 18px;border-radius:22px;background:#fff;border:1px solid #e5e5ea;color:#111;font-size:13.5px;text-decoration:none;font-weight:500;}
-.donate p{font-size:11.5px;color:#8e8e93;margin-top:8px;}
-.hint{font-size:12px;color:#8e8e93;line-height:1.5;padding:0 16px 8px;}
-.steps{font-size:13px;color:#555;line-height:1.7;padding-left:18px;}
-details summary{font-size:13px;color:#007aff;cursor:pointer;margin-top:12px;}
+.foot button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #cfe6d7;background:#fff;font-size:13px;color:#456;cursor:pointer;}
+.foot .danger{color:#e5484d;border-color:#f5cfcc;}
+.donate{text-align:center;padding:4px 16px 20px;}
+.donate a{display:inline-block;padding:12px 20px;border-radius:24px;background:#fff3d3;border:1.5px solid #ffd978;color:#7a5200;font-size:13.5px;text-decoration:none;font-weight:600;}
+.donate p{font-size:12px;color:var(--muted);margin-top:8px;}
+.credit{text-align:center;font-size:11px;color:#8aa095;padding:0 16px 32px;line-height:1.6;}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.65;padding:10px 16px 0;}
+.steps{font-size:13.5px;color:#3f5247;line-height:1.85;padding-left:20px;}
+details summary{font-size:14px;color:var(--g2);cursor:pointer;margin-top:14px;}
 [hidden]{display:none!important;}
 </style>
 </head>
@@ -74,8 +92,11 @@ details summary{font-size:13px;color:#007aff;cursor:pointer;margin-top:12px;}
 <div class="wrap">
 
 <div class="top">
-  <h1>인스타 언팔 정리 도우미</h1>
-  <p class="sub">인스타에서 내려받은 데이터 ZIP을 올리면, 내가 팔로우하지만 나를 팔로우하지 않는 계정만 골라줘요.</p>
+  <img class="logo" src="icon-v3-180.png" alt="">
+  <div>
+    <h1>인스타 언팔 정리 도우미</h1>
+    <p class="sub">인스타에서 내려받은 데이터 ZIP을 올리면, 내가 팔로우하지만 나를 팔로우하지 않는 계정만 골라줘요.</p>
+  </div>
 </div>
 
 <section id="uploadCard" class="card">
@@ -105,17 +126,20 @@ details summary{font-size:13px;color:#007aff;cursor:pointer;margin-top:12px;}
   <div class="card">
     <div class="warn" id="demoBanner" hidden>체험 모드예요. 아래 계정은 샘플이고 내 데이터가 아니에요. 프로필 버튼을 눌러 어떻게 열리는지 확인해 보세요.</div>
     <div class="sum">
-      <div><b id="n-followers">0</b>팔로워</div>
-      <div><b id="n-following">0</b>팔로잉</div>
-      <div><b id="n-mutual">0</b>맞팔</div>
-      <div><b id="n-fans">0</b>내 팬</div>
-      <div class="hl"><b id="n-targets">0</b>언팔 대상</div>
-      <div><b id="n-done">0</b>정리 완료</div>
+      <div class="c1"><b id="n-followers">0</b>팔로워</div>
+      <div class="c2"><b id="n-following">0</b>팔로잉</div>
+      <div class="c3"><b id="n-mutual">0</b>맞팔</div>
+      <div class="c4"><b id="n-fans">0</b>내 팬</div>
+      <div class="c5"><b id="n-targets">0</b>언팔 대상</div>
+      <div class="c6"><b id="n-done">0</b>정리 완료</div>
     </div>
     <div class="warn">하루에 50명 안팎으로 나눠서 정리하는 걸 권장해요. 짧은 시간에 많이 언팔하면 인스타가 팔로우 기능을 일시적으로 제한할 수 있어요. 언팔은 앱에서 직접 눌러야 하고, 이 도구는 계정을 대신 조작하지 않아요.</div>
     <div class="statline">진행률 <b id="pct">0%</b></div>
     <div class="prog"><i id="bar"></i></div>
-    <input id="search" type="search" placeholder="아이디 검색" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+    <div class="sbox" id="sbox">
+      <input id="search" type="search" placeholder="아이디 검색" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <button type="button" class="sclear" id="sclear" aria-label="검색어 전체 지우기">×</button>
+    </div>
   </div>
 
   <div class="tabs">
@@ -133,6 +157,8 @@ details summary{font-size:13px;color:#007aff;cursor:pointer;margin-top:12px;}
     <p>후원은 자유예요. 도구 사용에는 영향이 없어요.</p>
   </div>
 </section>
+
+<p class="credit">글꼴: 리디주식회사의 리디바탕 (SIL Open Font License 1.1)</p>
 
 </div>
 
@@ -263,6 +289,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   function render(){
     var has=state.targets.length||state.stats;
+    $('sbox').classList.toggle('has',!!$('search').value);
     $('uploadCard').hidden=!!has;
     $('resultArea').hidden=!has;
     $('demoBanner').hidden=!state.demo;
@@ -337,6 +364,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     });
   });
   $('search').addEventListener('input',function(e){state.q=e.target.value;render();});
+  $('sclear').addEventListener('click',function(){var s=$('search');s.value='';state.q='';render();s.focus();});
 
   drop.addEventListener('click',function(){fileIn.click();});
   fileIn.addEventListener('change',function(){handle(fileIn.files);fileIn.value='';});
