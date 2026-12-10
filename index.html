@@ -469,16 +469,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 
   /* ---------- 백업 / 복원 ---------- */
+  function checksum(tt,dd){
+    var s=tt.join('\n')+'|'+dd.join(',');
+    var h=2166136261;
+    for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+    return h.toString(36);
+  }
   function makeBackup(){
     var idx={};state.targets.forEach(function(n,i){idx[n]=i;});
     var d=[];Object.keys(state.done).forEach(function(n){if(idx[n]!==undefined)d.push(idx[n]);});
     var s=state.stats||{};
-    return JSON.stringify({app:'unfollow-helper',v:1,s:[s.followers,s.following,s.mutual,s.fans],t:state.targets,d:d,ts:Date.now()});
+    return JSON.stringify({app:'unfollow-helper',v:1,s:[s.followers,s.following,s.mutual,s.fans],t:state.targets,d:d,h:checksum(state.targets,d),ts:Date.now()});
   }
+  /* 복사용 코드: 밑줄, 별표 등이 없는 문자열(base64)이라 메모나 메신저를 거쳐도 변하지 않아요 */
+  function makeCode(){return 'UFH1:'+btoa(unescape(encodeURIComponent(makeBackup())));}
   function applyBackup(text){
-    var o;
-    try{o=JSON.parse(String(text).trim());}catch(e){return '백업 내용을 읽지 못했어요. 복사한 코드 전체가 붙여넣어졌는지 확인해 주세요.';}
+    var o,raw=String(text).trim();
+    if(/^UFH1:/i.test(raw)){
+      try{raw=decodeURIComponent(escape(atob(raw.slice(5).replace(/\s+/g,''))));}
+      catch(e){return '백업 코드가 중간에 잘리거나 바뀐 것 같아요. 코드 전체를 다시 복사해서 붙여넣어 주세요.';}
+    }
+    try{o=JSON.parse(raw);}catch(e){return '백업 내용을 읽지 못했어요. 복사한 코드 전체가 붙여넣어졌는지 확인해 주세요.';}
     if(!o||o.app!=='unfollow-helper'||!Array.isArray(o.t)||!Array.isArray(o.d)||!Array.isArray(o.s))return '이 도구에서 만든 백업이 아니에요.';
+    if(o.h!==undefined&&o.h!==checksum(o.t,o.d))return '백업 내용이 복사하는 중에 바뀐 것 같아요. 아이디 앞의 밑줄이 사라지는 일이 있어서, 코드를 다시 복사하거나 파일로 저장해서 복원해 주세요.';
     var done={};
     o.d.forEach(function(i){var n=o.t[i];if(typeof n==='string')done[n]=1;});
     state.demo=false;stash=null;
@@ -505,7 +518,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
   }
   $('bkFile').addEventListener('click',saveFile);
-  $('bkCopy').addEventListener('click',function(){copyText(makeBackup(),$('bkCopy'),'코드 복사');});
+  $('bkCopy').addEventListener('click',function(){copyText(makeCode(),$('bkCopy'),'코드 복사');});
   $('rsApply').addEventListener('click',function(){var err=applyBackup($('rsText').value);if(err)show(err,'err');});
   $('rsPick').addEventListener('click',function(){$('rsFile').click();});
   $('rsFile').addEventListener('change',function(){
